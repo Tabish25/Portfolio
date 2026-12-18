@@ -378,39 +378,6 @@
   .about-points dd{margin:0;font-size:16.5px;font-weight:650;line-height:1.45}
   @media(max-width:520px){.about-points div{grid-template-columns:96px 1fr}}
 
-  /* expertise: agency index */
-  .expertise-list{border-bottom:1px solid var(--line)}
-  .expertise-row{
-    display:grid;gap:10px 34px;padding:30px 12px;cursor:pointer;
-    border-bottom:1px solid var(--line);position:relative;isolation:isolate;
-    transition:color .22s ease;
-  }
-  .expertise-row::before{
-    content:"";position:absolute;inset:0;background:var(--ink);z-index:-1;
-    transform:scaleY(0);transform-origin:bottom;transition:transform .28s cubic-bezier(.65,0,.35,1);
-  }
-  .expertise-row:hover{color:var(--bg)}
-  .expertise-row:hover::before{transform:scaleY(1)}
-  .expertise-row:hover p,.expertise-row:hover .tools{color:color-mix(in srgb,var(--bg) 76%,transparent)}
-  @media(min-width:980px){
-    .expertise-row{grid-template-columns:64px minmax(240px,.85fr) minmax(320px,1.2fr) 230px;align-items:start;padding:34px 18px}
-  }
-  .expertise-row .idx{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:600;color:var(--red);padding-top:9px}
-  .expertise-row h3{
-    margin:0;font-size:clamp(30px,3.4vw,48px);font-weight:900;line-height:.95;letter-spacing:-.05em;text-transform:uppercase;
-    transition:transform .22s ease;
-  }
-  .expertise-row:hover h3{transform:translateX(8px)}
-  .expertise-row h3::after{
-    content:" ↗";color:var(--red);font-size:.52em;font-weight:800;vertical-align:super;letter-spacing:0;
-  }
-  .expertise-row p{margin:4px 0 0;color:var(--muted);max-width:560px;transition:color .22s ease}
-  .tools{
-    margin:4px 0 0;padding:0;list-style:none;
-    font-family:"IBM Plex Mono",monospace;font-size:12px;line-height:1.9;color:var(--faint);text-transform:uppercase;
-    transition:color .22s ease;
-  }
-  @media(max-width:979px){.tools{display:flex;flex-wrap:wrap;gap:4px 16px}}
 
   /* ---------- work gallery ---------- */
   .work-grid{display:grid;gap:22px;padding-top:34px}
@@ -470,6 +437,31 @@
   .work-note{
     margin:26px 0 0;max-width:760px;color:var(--muted);
     font-family:"Newsreader",Georgia,serif;font-style:italic;font-size:21px;line-height:1.45;
+  }
+  .site-links{margin-top:52px}
+  .site-links h3{
+    margin:0 0 6px;font-size:clamp(28px,3.6vw,44px);font-weight:900;line-height:.95;
+    letter-spacing:-.05em;text-transform:uppercase;
+  }
+  .site-links h3 .outline{color:transparent;-webkit-text-stroke:1.6px var(--ink)}
+  .site-link{
+    display:grid;gap:8px 34px;padding:26px 12px;
+    border-bottom:1px solid var(--line);
+    transition:background .2s ease,color .2s ease;
+  }
+  .site-link:first-of-type{border-top:2px solid var(--ink);margin-top:18px}
+  .site-link:hover{background:var(--ink);color:var(--bg)}
+  .site-link:hover .site-desc{color:color-mix(in srgb,var(--bg) 76%,transparent)}
+  .site-link:hover .site-url{color:var(--bg)}
+  @media(min-width:900px){
+    .site-link{grid-template-columns:minmax(220px,.8fr) minmax(300px,1.2fr) auto;align-items:baseline;padding:28px 18px}
+  }
+  .site-name{font-size:clamp(26px,3vw,40px);font-weight:900;line-height:.98;letter-spacing:-.05em;text-transform:uppercase}
+  .site-name::after{content:" ↗";color:var(--red);font-size:.52em;font-weight:800;vertical-align:super;letter-spacing:0}
+  .site-desc{color:var(--muted);font-size:16.5px;line-height:1.55;transition:color .2s ease}
+  .site-url{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+    letter-spacing:.02em;color:var(--red);overflow-wrap:anywhere;transition:color .2s ease;
   }
 
   /* abstract product panels (illustrative, no invented figures) */
@@ -608,6 +600,7 @@
 
   /* each skill's own detail block, landed on by its row above */
   .skill-details{border-bottom:1px solid var(--line)}
+  .skill-details .skill-detail:first-child{border-top:0}
   .skill-detail{
     display:grid;gap:10px 42px;padding:34px 12px;
     border-top:1px solid var(--line);
@@ -691,7 +684,7 @@
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
     .marquee-track,.orbit-badge{animation:none}
-    .btn,.btn .arr,.project,.project-visual,.project-link,.showcase-card,.expertise-row,.expertise-row::before,.expertise-row h3{transition:none}
+    .btn,.btn .arr,.project,.project-visual,.project-link,.showcase-card{transition:none}
   }
   @media print{
     .topbar,.hero-actions,.theme-btn,.progress,.marquee{display:none}
@@ -712,7 +705,6 @@
     <a class="mark" href="#top" aria-label="Mohammed Tabish — back to top">MT<span>.</span><sup>®</sup></a>
     <nav aria-label="Sections">
       <a href="#about">About</a>
-      <a href="#expertise">Expertise</a>
       <a href="#experience">Experience</a>
       <a href="#work">Work</a>
       <a href="#skills">Skills</a>
@@ -816,39 +808,6 @@
       </div>
     </section>
 
-    <section id="expertise">
-      <div class="sec-head">
-        <span class="no">02 /</span>
-        <h2>Expertise</h2>
-        <span class="note">What I do at work</span>
-      </div>
-      <div class="expertise-list">
-        <a class="expertise-row" href="#experience">
-          <div class="idx">01</div>
-          <h3>Licensing &amp; renewals</h3>
-          <p>I coordinate Microsoft licensing and subscription renewals — keeping track of what is due, when, and for whom, so nothing lapses unnoticed.</p>
-          <ul class="tools"><li>Microsoft licensing</li><li>Subscription renewals</li><li>Order processing</li></ul>
-        </a>
-        <a class="expertise-row" href="#experience">
-          <div class="idx">02</div>
-          <h3>Process &amp; coordination</h3>
-          <p>I keep work moving across teams and support clients through it, from the first request to completion.</p>
-          <ul class="tools"><li>Process management</li><li>Team coordination</li><li>Client support</li></ul>
-        </a>
-        <a class="expertise-row" href="#skill-power-bi">
-          <div class="idx">03</div>
-          <h3>Reporting</h3>
-          <p>I make reports and dashboards in Power BI and Excel, so the team can see the numbers and decide what to do next.</p>
-          <ul class="tools"><li>Microsoft Power BI</li><li>Excel</li></ul>
-        </a>
-        <a class="expertise-row" href="#skill-power-automate">
-          <div class="idx">04</div>
-          <h3>Automation &amp; AI tools</h3>
-          <p>I automate repetitive steps with Power Automate and Microsoft Copilot, and build AI-assisted apps for real problems at work.</p>
-          <ul class="tools"><li>Power Automate</li><li>Microsoft Copilot</li><li>AI prompting</li></ul>
-        </a>
-      </div>
-    </section>
 
   </main>
 </div>
@@ -856,7 +815,7 @@
 <section id="experience" class="dark-band">
   <div class="wrap">
     <div class="sec-head">
-      <span class="no">03 /</span>
+      <span class="no">02 /</span>
       <h2>Experi<span class="outline">ence</span></h2>
       <span class="note">Feb 2026 — Present</span>
     </div>
@@ -864,14 +823,14 @@
       <div>
         <div class="when">Feb 2026 — Present<br />Riyadh, Saudi Arabia</div>
         <h3>Operations <span>Coordinator</span></h3>
-        <p class="where">I work at Mindware in Riyadh. My day is licensing, renewals, orders, reporting and automation.</p>
+        <p class="where">I work at Mindware in Riyadh. My day is keeping licensing and renewals on track, processing orders, reporting, and automating the repetitive parts.</p>
       </div>
       <ul>
         <li><b>01</b><span><strong>Licensing &amp; renewals:</strong> coordinate Microsoft licensing and subscription renewals, tracking due dates so nothing lapses unnoticed.</span></li>
         <li><b>02</b><span><strong>Orders:</strong> process orders and follow them through from request to completion.</span></li>
         <li><b>03</b><span><strong>Coordination:</strong> work across teams and support clients, keeping every handoff clear.</span></li>
-        <li><b>04</b><span><strong>Reporting:</strong> prepare reports and dashboards in Power BI and Excel.</span></li>
-        <li><b>05</b><span><strong>Automation:</strong> remove repetitive steps from the workflow using Power Automate and Microsoft Copilot.</span></li>
+        <li><b>04</b><span><strong>Reporting:</strong> prepare the reports and dashboards the team uses to see the numbers and decide what to do next.</span></li>
+        <li><b>05</b><span><strong>Automation:</strong> find the repetitive steps in the workflow and automate them, so there is less manual chasing.</span></li>
       </ul>
     </div>
   </div>
@@ -880,9 +839,9 @@
 <div class="wrap">
   <section id="work">
     <div class="sec-head">
-      <span class="no">04 /</span>
+      <span class="no">03 /</span>
       <h2>My <span class="outline">work</span></h2>
-      <span class="note">Apps I built for real problems at work</span>
+      <span class="note">Apps and websites I built</span>
     </div>
 
     <div class="work-grid">
@@ -944,96 +903,60 @@
       </article>
     </div>
     <p class="work-note">These are internal tools, so I&rsquo;ve described them instead of linking them. Happy to talk through how any of them works.</p>
+
+    <div class="site-links">
+      <h3>Live <span class="outline">websites</span></h3>
+      <a class="site-link" href="https://tabish25.github.io/The-cube-demo/" target="_blank" rel="noopener noreferrer">
+        <span class="site-name">The Cube</span>
+        <span class="site-desc">Website for a Mangalore home bakery — brownies and loaded desserts, menu with prices, DM pre-ordering.</span>
+        <span class="site-url">tabish25.github.io/The-cube-demo</span>
+      </a>
+      <a class="site-link" href="https://tabish25.github.io/luminara-demo/" target="_blank" rel="noopener noreferrer">
+        <span class="site-name">Luminara</span>
+        <span class="site-desc">Website for a Mangalore crochet flower business — forever flowers and gifts, build-your-own bouquet, shipping across India.</span>
+        <span class="site-url">tabish25.github.io/luminara-demo</span>
+      </a>
+    </div>
   </section>
 
   <section id="skills">
     <div class="sec-head">
-      <span class="no">05 /</span>
+      <span class="no">04 /</span>
       <h2>Skills</h2>
-      <span class="note">Tap a skill — its detail is below</span>
+      <span class="note">What I work with</span>
     </div>
-    <div class="skills">
-      <a class="skill-row" href="#skill-operations">
-        <span class="skill-name">Operations</span>
-        <span class="skill-list">Process management, team coordination, client support, <b>Microsoft licensing</b>, subscription renewals, order processing</span>
-      </a>
-      <a class="skill-row" href="#skill-power-bi">
-        <span class="skill-name">Power BI</span>
-        <span class="skill-list"><b>Microsoft Power BI</b> — dashboards and reports built to be acted on</span>
-      </a>
-      <a class="skill-row" href="#skill-excel">
-        <span class="skill-name">Excel</span>
-        <span class="skill-list">Day-to-day reporting and working through operational data</span>
-      </a>
-      <a class="skill-row" href="#skill-power-automate">
-        <span class="skill-name">Power Automate</span>
-        <span class="skill-list">Removing repetitive steps from the workflow</span>
-      </a>
-      <a class="skill-row" href="#skill-copilot">
-        <span class="skill-name">Microsoft Copilot</span>
-        <span class="skill-list">AI assistance inside day-to-day operations work</span>
-      </a>
-      <a class="skill-row" href="#skill-ai-prompting">
-        <span class="skill-name">AI Prompting</span>
-        <span class="skill-list">AI prompting and <b>AI-assisted app development</b> around real operational problems</span>
-      </a>
-    </div>
-
     <div class="skill-details">
       <article class="skill-detail" id="skill-operations">
-        <div class="idx">05.1</div>
+        <div class="idx">04.1</div>
         <h3>Operations</h3>
-        <div>
-          <p>The core of my role at Mindware: coordinating Microsoft licensing and subscription renewals, processing orders, and keeping work moving across teams and clients — tracking what is due, when, and for whom, so nothing lapses unnoticed and no renewal becomes a last-minute surprise.</p>
-          <a class="see" href="#experience">See it in my experience <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="skill-detail" id="skill-power-bi">
-        <div class="idx">05.2</div>
-        <h3>Microsoft Power BI</h3>
-        <div>
-          <p>I prepare reports and dashboards in Power BI that are built to be acted on, not just looked at — putting the numbers a team needs to decide what happens next in one place, instead of leaving people to dig for them.</p>
-          <a class="see" href="#experience">See reporting in my role <span aria-hidden="true">↗</span></a>
-        </div>
+        <p>Licensing, renewals and order processing — tracking what is due, when, and for whom, so nothing lapses unnoticed.</p>
       </article>
       <article class="skill-detail" id="skill-excel">
-        <div class="idx">05.3</div>
+        <div class="idx">04.2</div>
         <h3>Excel</h3>
-        <div>
-          <p>Excel sits alongside Power BI in my day-to-day reporting — working through operational data and preparing the reports the operation runs on.</p>
-          <a class="see" href="#experience">See reporting in my role <span aria-hidden="true">↗</span></a>
-        </div>
+        <p>Day-to-day reporting — working through operational data and preparing the reports the operation runs on.</p>
       </article>
       <article class="skill-detail" id="skill-power-automate">
-        <div class="idx">05.4</div>
+        <div class="idx">04.3</div>
         <h3>Power Automate</h3>
-        <div>
-          <p>I use Power Automate to remove repetitive steps from the workflow — the manual checks and handoffs that eat time and invite mistakes — so the process runs with less chasing.</p>
-          <a class="see" href="#work">See the tools I build <span aria-hidden="true">↗</span></a>
-        </div>
+        <p>Automating repetitive checks and handoffs, so processes run with less manual chasing and fewer mistakes.</p>
       </article>
       <article class="skill-detail" id="skill-copilot">
-        <div class="idx">05.5</div>
+        <div class="idx">04.4</div>
         <h3>Microsoft Copilot</h3>
-        <div>
-          <p>I use Microsoft Copilot as part of automating day-to-day work. Copilot is also at the centre of the lead-tracking tool my team uses — I maintain and fix that tracker as their needs change.</p>
-          <a class="see" href="#work">See the Copilot Lead Tracker <span aria-hidden="true">↗</span></a>
-        </div>
+        <p>Using Copilot in day-to-day work, and maintaining the lead tracker my team uses.</p>
       </article>
       <article class="skill-detail" id="skill-ai-prompting">
-        <div class="idx">05.6</div>
+        <div class="idx">04.5</div>
         <h3>AI Prompting</h3>
-        <div>
-          <p>I build AI-assisted apps for real problems — lead tracking, renewal pricing and Azure usage. I decide what each tool should do, and I use AI help to fix things along the way. I&rsquo;m still building my technical foundations.</p>
-          <a class="see" href="#work">See my work <span aria-hidden="true">↗</span></a>
-        </div>
+        <p>Building AI-assisted apps for real problems — I decide what each tool should do, and use AI help to fix things along the way.</p>
       </article>
     </div>
   </section>
 
   <section id="education">
     <div class="sec-head">
-      <span class="no">06 /</span>
+      <span class="no">05 /</span>
       <h2>Educa<span class="outline">tion</span></h2>
       <span class="note">Where I studied</span>
     </div>
@@ -1050,7 +973,7 @@
 <section id="contact" class="contact contact-band">
   <div class="wrap contact-inner">
     <div class="sec-head">
-      <span class="no">07 /</span>
+      <span class="no">06 /</span>
       <h2>Contact</h2>
       <span class="note">Riyadh · LinkedIn</span>
     </div>
@@ -1156,7 +1079,7 @@
         }
       });
     }, {rootMargin: '-28% 0px -62% 0px'});
-    ['about','expertise','experience','work','skills','education','contact'].forEach(function(id){
+    ['about','experience','work','skills','education','contact'].forEach(function(id){
       var el = document.getElementById(id);
       if (el) observer.observe(el);
     });
